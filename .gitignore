@@ -1,0 +1,8 @@
+# assignment data belongs to VizExperts - download it separately (see README)
+data/
+__pycache__/
+*.pyc
+outputs/run_log.txt
+submission/page*.jpg
+submission/
+author.txt

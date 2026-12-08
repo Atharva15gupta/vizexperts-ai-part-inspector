@@ -1,0 +1,749 @@
+{
+  "case": "case2_BG_00",
+  "counts": {
+    "present": 6,
+    "absent": 2,
+    "uncertain": 0,
+    "not_verifiable": 24,
+    "extra": 0
+  },
+  "parts": [
+    {
+      "name": "Side cover 2",
+      "stencil": 1,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Side cover-1",
+      "stencil": 2,
+      "status": "present",
+      "visible_px": 543868,
+      "bbox": [
+        1038,
+        622,
+        877,
+        698
+      ],
+      "outline_support": 0.773,
+      "chance_support": 0.238,
+      "contrast": 6.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        17.4,
+        0.0
+      ],
+      "found_scale": 0.97,
+      "found_rot_deg": 0.0,
+      "reason": "outline found"
+    },
+    {
+      "name": "Large_washer-2",
+      "stencil": 3,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Large_washer-3",
+      "stencil": 4,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Large_washer-4",
+      "stencil": 5,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Large_washer-5",
+      "stencil": 6,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Large_washer-1",
+      "stencil": 7,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Small_Washer_2",
+      "stencil": 8,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Small_Washer_1",
+      "stencil": 9,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Nuts_M10_5",
+      "stencil": 10,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Nuts_M10_4",
+      "stencil": 11,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Nuts_M10_3",
+      "stencil": 12,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Nuts_M10_2",
+      "stencil": 13,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Nuts_M10_1",
+      "stencil": 14,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Bolts_M10_5",
+      "stencil": 15,
+      "status": "present",
+      "visible_px": 4079,
+      "bbox": [
+        548,
+        1332,
+        37,
+        136
+      ],
+      "outline_support": 0.94,
+      "chance_support": 0.187,
+      "contrast": 19.9,
+      "sibling_dist": null,
+      "found_offset_px": [
+        13.1,
+        13.1
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "outline found and part stands out from its surroundings"
+    },
+    {
+      "name": "Bolts_M10_4",
+      "stencil": 16,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Bolts_M10_3",
+      "stencil": 17,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Bolts_M10_2",
+      "stencil": 18,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Bolts_M10_1",
+      "stencil": 19,
+      "status": "present",
+      "visible_px": 4710,
+      "bbox": [
+        505,
+        414,
+        41,
+        145
+      ],
+      "outline_support": 0.786,
+      "chance_support": 0.0,
+      "contrast": 25.3,
+      "sibling_dist": null,
+      "found_offset_px": [
+        -5.8,
+        11.6
+      ],
+      "found_scale": 0.92,
+      "found_rot_deg": 0.0,
+      "reason": "outline found and part stands out from its surroundings"
+    },
+    {
+      "name": "Nuts_M8_6",
+      "stencil": 20,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Nuts_M8_5",
+      "stencil": 21,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Nuts_M8_4",
+      "stencil": 22,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Nuts_M8_3",
+      "stencil": 23,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Nuts_M8_2",
+      "stencil": 24,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Nuts_M8_1",
+      "stencil": 25,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Bolts_M8_6",
+      "stencil": 26,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Bolts_M8_5",
+      "stencil": 27,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "Bolts_M8_4",
+      "stencil": 28,
+      "status": "present",
+      "visible_px": 11893,
+      "bbox": [
+        1080,
+        1168,
+        116,
+        132
+      ],
+      "outline_support": 0.95,
+      "chance_support": 0.085,
+      "contrast": 31.2,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        2.9
+      ],
+      "found_scale": 1.08,
+      "found_rot_deg": -10.0,
+      "reason": "outline found and part stands out from its surroundings"
+    },
+    {
+      "name": "Bolts_M8_3",
+      "stencil": 29,
+      "status": "present",
+      "visible_px": 11573,
+      "bbox": [
+        1753,
+        1165,
+        119,
+        129
+      ],
+      "outline_support": 0.923,
+      "chance_support": 0.133,
+      "contrast": 29.9,
+      "sibling_dist": null,
+      "found_offset_px": [
+        -7.3,
+        1.5
+      ],
+      "found_scale": 1.08,
+      "found_rot_deg": 20.0,
+      "reason": "outline found and part stands out from its surroundings"
+    },
+    {
+      "name": "Bolts_M8_2",
+      "stencil": 30,
+      "status": "absent",
+      "visible_px": 12166,
+      "bbox": [
+        1073,
+        652,
+        120,
+        134
+      ],
+      "outline_support": 0.578,
+      "chance_support": 0.07,
+      "contrast": 5.7,
+      "sibling_dist": null,
+      "found_offset_px": [
+        2.9,
+        1.5
+      ],
+      "found_scale": 0.92,
+      "found_rot_deg": -10.0,
+      "reason": "its outline is not found in the photo"
+    },
+    {
+      "name": "Bolts_M8_1",
+      "stencil": 31,
+      "status": "absent",
+      "visible_px": 12331,
+      "bbox": [
+        1767,
+        659,
+        122,
+        133
+      ],
+      "outline_support": 0.48,
+      "chance_support": 0.141,
+      "contrast": 0.8,
+      "sibling_dist": null,
+      "found_offset_px": [
+        11.6,
+        -17.4
+      ],
+      "found_scale": 1.17,
+      "found_rot_deg": -20.0,
+      "reason": "its outline is not found in the photo"
+    },
+    {
+      "name": "Box",
+      "stencil": 32,
+      "status": "present",
+      "visible_px": 1683401,
+      "bbox": [
+        535,
+        289,
+        1837,
+        1322
+      ],
+      "outline_support": 0.998,
+      "chance_support": 0.0,
+      "contrast": 59.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        4.4,
+        13.1
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "outline found"
+    }
+  ],
+  "unexpected_objects": []
+}

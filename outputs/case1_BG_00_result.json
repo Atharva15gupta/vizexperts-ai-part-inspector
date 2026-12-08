@@ -1,0 +1,761 @@
+{
+  "case": "case1_BG_00",
+  "counts": {
+    "present": 13,
+    "absent": 0,
+    "uncertain": 0,
+    "not_verifiable": 19,
+    "extra": 0
+  },
+  "parts": [
+    {
+      "name": "side_cover",
+      "stencil": 1,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "box",
+      "stencil": 2,
+      "status": "present",
+      "visible_px": 2672073,
+      "bbox": [
+        1255,
+        193,
+        1819,
+        1927
+      ],
+      "outline_support": 1.0,
+      "chance_support": 0.13,
+      "contrast": 67.1,
+      "sibling_dist": null,
+      "found_offset_px": [
+        12.1,
+        -12.1
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "outline found"
+    },
+    {
+      "name": "slanted_plate",
+      "stencil": 3,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "small_washer_2",
+      "stencil": 4,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "small_washer_1",
+      "stencil": 5,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "large_washer_5",
+      "stencil": 6,
+      "status": "present",
+      "visible_px": 13892,
+      "bbox": [
+        1518,
+        1897,
+        233,
+        157
+      ],
+      "outline_support": 0.881,
+      "chance_support": 0.574,
+      "contrast": 11.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        -18.1,
+        18.1
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": -20.0,
+      "reason": "outline found and part stands out from its surroundings"
+    },
+    {
+      "name": "large_washer_4",
+      "stencil": 7,
+      "status": "present",
+      "visible_px": 25189,
+      "bbox": [
+        1406,
+        919,
+        283,
+        257
+      ],
+      "outline_support": 0.892,
+      "chance_support": 0.545,
+      "contrast": 16.4,
+      "sibling_dist": null,
+      "found_offset_px": [
+        -20.2,
+        8.1
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": -10.0,
+      "reason": "outline found and part stands out from its surroundings"
+    },
+    {
+      "name": "large_washer_3",
+      "stencil": 8,
+      "status": "present",
+      "visible_px": 12465,
+      "bbox": [
+        2553,
+        1851,
+        229,
+        169
+      ],
+      "outline_support": 0.903,
+      "chance_support": 0.538,
+      "contrast": 6.6,
+      "sibling_dist": 0.187,
+      "found_offset_px": [
+        18.1,
+        10.1
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 10.0,
+      "reason": "outline found; looks like the other instances"
+    },
+    {
+      "name": "large_washer_2",
+      "stencil": 9,
+      "status": "present",
+      "visible_px": 17013,
+      "bbox": [
+        2040,
+        1433,
+        251,
+        205
+      ],
+      "outline_support": 0.956,
+      "chance_support": 0.043,
+      "contrast": 20.9,
+      "sibling_dist": null,
+      "found_offset_px": [
+        -6.0,
+        8.1
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "outline found and part stands out from its surroundings"
+    },
+    {
+      "name": "large_washer_1",
+      "stencil": 10,
+      "status": "present",
+      "visible_px": 23271,
+      "bbox": [
+        2658,
+        879,
+        277,
+        255
+      ],
+      "outline_support": 0.993,
+      "chance_support": 0.603,
+      "contrast": 14.6,
+      "sibling_dist": null,
+      "found_offset_px": [
+        10.1,
+        -2.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "outline found and part stands out from its surroundings"
+    },
+    {
+      "name": "M10_nuts_5",
+      "stencil": 11,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "M10_nuts_4",
+      "stencil": 12,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "M10_nuts_3",
+      "stencil": 13,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "M10_nuts_2",
+      "stencil": 14,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "M10_nuts_1",
+      "stencil": 15,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "M8_nuts_3",
+      "stencil": 16,
+      "status": "present",
+      "visible_px": 6473,
+      "bbox": [
+        2577,
+        634,
+        71,
+        111
+      ],
+      "outline_support": 0.836,
+      "chance_support": 0.238,
+      "contrast": 9.1,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        14.1
+      ],
+      "found_scale": 1.47,
+      "found_rot_deg": 0.0,
+      "reason": "outline found and part stands out from its surroundings"
+    },
+    {
+      "name": "M8_nuts_6",
+      "stencil": 17,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "M8_nuts_5",
+      "stencil": 18,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "M8_nuts_4",
+      "stencil": 19,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "M8_nuts_1",
+      "stencil": 20,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "M8_nuts_2",
+      "stencil": 21,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+      "stencil": 22,
+      "status": "present",
+      "visible_px": 20249,
+      "bbox": [
+        2590,
+        1884,
+        171,
+        157
+      ],
+      "outline_support": 0.786,
+      "chance_support": 0.513,
+      "contrast": 24.3,
+      "sibling_dist": null,
+      "found_offset_px": [
+        10.1,
+        18.1
+      ],
+      "found_scale": 0.92,
+      "found_rot_deg": 20.0,
+      "reason": "outline found and part stands out from its surroundings"
+    },
+    {
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+      "stencil": 23,
+      "status": "present",
+      "visible_px": 24805,
+      "bbox": [
+        2080,
+        1472,
+        179,
+        181
+      ],
+      "outline_support": 0.92,
+      "chance_support": 0.119,
+      "contrast": 21.5,
+      "sibling_dist": null,
+      "found_offset_px": [
+        -16.1,
+        16.1
+      ],
+      "found_scale": 0.92,
+      "found_rot_deg": -10.0,
+      "reason": "outline found and part stands out from its surroundings"
+    },
+    {
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+      "stencil": 24,
+      "status": "present",
+      "visible_px": 30679,
+      "bbox": [
+        2699,
+        931,
+        216,
+        193
+      ],
+      "outline_support": 0.864,
+      "chance_support": 0.439,
+      "contrast": 24.9,
+      "sibling_dist": null,
+      "found_offset_px": [
+        28.2,
+        8.1
+      ],
+      "found_scale": 0.92,
+      "found_rot_deg": -10.0,
+      "reason": "outline found and part stands out from its surroundings"
+    },
+    {
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+      "stencil": 25,
+      "status": "present",
+      "visible_px": 31490,
+      "bbox": [
+        1450,
+        963,
+        191,
+        212
+      ],
+      "outline_support": 0.766,
+      "chance_support": 0.328,
+      "contrast": 20.1,
+      "sibling_dist": null,
+      "found_offset_px": [
+        -26.2,
+        18.1
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": -20.0,
+      "reason": "outline found and part stands out from its surroundings"
+    },
+    {
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+      "stencil": 26,
+      "status": "present",
+      "visible_px": 20099,
+      "bbox": [
+        1555,
+        1932,
+        157,
+        159
+      ],
+      "outline_support": 0.855,
+      "chance_support": 0.469,
+      "contrast": 21.5,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        16.1
+      ],
+      "found_scale": 0.92,
+      "found_rot_deg": 10.0,
+      "reason": "outline found and part stands out from its surroundings"
+    },
+    {
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+      "stencil": 27,
+      "status": "not_verifiable",
+      "visible_px": 3104,
+      "bbox": [
+        1244,
+        889,
+        35,
+        131
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "too little of it visible in this view"
+    },
+    {
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.004",
+      "stencil": 28,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.001",
+      "stencil": 29,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.002",
+      "stencil": 30,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.027",
+      "stencil": 31,
+      "status": "not_verifiable",
+      "visible_px": 0,
+      "bbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "outline_support": 0.0,
+      "chance_support": 0.0,
+      "contrast": 0.0,
+      "sibling_dist": null,
+      "found_offset_px": [
+        0.0,
+        0.0
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 0.0,
+      "reason": "hidden in this view"
+    },
+    {
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+      "stencil": 32,
+      "status": "present",
+      "visible_px": 5513,
+      "bbox": [
+        2494,
+        661,
+        97,
+        62
+      ],
+      "outline_support": 0.747,
+      "chance_support": 0.335,
+      "contrast": 13.8,
+      "sibling_dist": null,
+      "found_offset_px": [
+        -6.0,
+        8.1
+      ],
+      "found_scale": 1.0,
+      "found_rot_deg": 10.0,
+      "reason": "outline found and part stands out from its surroundings"
+    }
+  ],
+  "unexpected_objects": [
+    {
+      "bbox": [
+        1423,
+        501,
+        135,
+        118
+      ],
+      "edge_px": 291,
+      "resembles": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+      "resemblance_dist": 0.179
+    }
+  ]
+}

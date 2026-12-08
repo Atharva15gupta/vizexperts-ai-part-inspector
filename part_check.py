@@ -103,6 +103,7 @@ class PartResult:
     _mask_full: np.ndarray | None = field(default=None, repr=False)
     _mask_found: np.ndarray | None = field(default=None, repr=False)
     _desc: list | None = field(default=None, repr=False)
+    _fit: tuple | None = field(default=None, repr=False)
 
     def to_json(self):
         d = {k: v for k, v in self.__dict__.items() if not k.startswith("_")}
@@ -369,6 +370,7 @@ def analyse(real_path, cad_path, mask_path, json_path):
         r.found_offset_px, r.found_scale, r.found_rot_deg = (dx / s, dy / s), sc, rot
         r._mask_found = cv2.resize(mw, (W0, H0), interpolation=cv2.INTER_NEAREST)
         r._desc = descriptor(real_lab, grad, mw)
+        r._fit = None if (sliver or not small) else (mp, xs, ys, ang, tol)
 
         see_through = sliver and background_shows_through(real_lab, grad, mp, st_w, p["stencil"])
         if see_through:
@@ -400,6 +402,51 @@ def analyse(real_path, cad_path, mask_path, json_path):
             r.status, r.reason = "present", "outline found; looks like the other instances"
         else:
             r.status, r.reason = "absent", "edges there, but it does not look like the other instances"
+
+    # Drawn position of each present fastener. A bolt head and the washer under it are
+    # one rigid stack, so they are fitted together with one pose (both outlines at once):
+    # the strong washer circle fixes the position and the hex edges fix the rotation.
+    fit = [r for r in results if r.status == "present" and r._fit is not None]
+    def centre(r):
+        return np.array([r._fit[1].mean(), r._fit[2].mean()])
+    def span(r):
+        return max(np.ptp(r._fit[1]), np.ptp(r._fit[2]))
+    used = set()
+    for n in fit:
+        if "washer" in n.name.lower() or id(n) in used:
+            continue
+        group = [n] + [w for w in fit if "washer" in w.name.lower() and id(w) not in used
+                       and np.linalg.norm(centre(w) - centre(n)) < 0.5 * max(span(w), span(n))]
+        xs = np.concatenate([g._fit[1] for g in group])
+        ys = np.concatenate([g._fit[2] for g in group])
+        ang = np.concatenate([g._fit[3] for g in group])
+        tol = max(g._fit[4] for g in group)
+        size = int(max(np.ptp(xs), np.ptp(ys)) + 1)
+        shift = int(max(SHIFT, 0.15 * size))
+        scales = tuple(np.arange(0.90, 1.51, 0.06))
+        near = pose_search(dts, xs, ys, ang, shift, scales, tuple(np.arange(-30.0, 30.1, 7.5)), tol)
+        # A lone hex head repeats every 60 deg, so +-30 deg covers it. A bolt + washer stack
+        # seen in perspective does not repeat (the washer is an ellipse, the head sits off
+        # its centre), so if the whole stack was turned further (or the photo edited) the
+        # full circle is searched too, and used only if it fits clearly better.
+        sup, dx, dy, sc, rot = near
+        if len(group) > 1:
+            far = pose_search(dts, xs, ys, ang, shift, scales, tuple(np.arange(-180.0, 180.0, 10.0)), tol)
+            if far[0] - near[0] >= 0.015:
+                sup, dx, dy, sc, rot = far
+        rots = tuple(np.arange(rot - 4, rot + 4.1, 1.0))
+        scales = tuple(np.arange(sc - 0.04, sc + 0.041, 0.01))
+        sup2, dx2, dy2, sc, rot = pose_search(dts, xs + dx, ys + dy, ang, 4, scales, rots, tol, step=1)
+        if max(sup, sup2) < ABS_THRESH:
+            continue
+        if sup2 >= sup:
+            dx, dy = dx + dx2, dy + dy2
+        c = (xs.mean(), ys.mean())
+        for g in group:
+            used.add(id(g))
+            mw = warp_mask(g._fit[0], dx, dy, sc, rot, c)
+            g.found_offset_px, g.found_scale, g.found_rot_deg = (dx / s, dy / s), round(float(sc), 3), round(float(rot), 1)
+            g._mask_found = cv2.resize(mw, (W0, H0), interpolation=cv2.INTER_NEAREST)
 
     cad_w = cv2.resize(cad, (W, H), interpolation=cv2.INTER_AREA)
     extras = find_unexpected_objects(real_w, cad_w, st_w, results, real_lab, grad, s) if FIND_EXTRAS else []

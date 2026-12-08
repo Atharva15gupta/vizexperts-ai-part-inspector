@@ -139,11 +139,11 @@
       "contrast": 11.0,
       "sibling_dist": null,
       "found_offset_px": [
-        -18.1,
-        18.1
+        -10.1,
+        16.1
       ],
-      "found_scale": 1.0,
-      "found_rot_deg": -20.0,
+      "found_scale": 0.98,
+      "found_rot_deg": -4.5,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -162,11 +162,11 @@
       "contrast": 16.4,
       "sibling_dist": null,
       "found_offset_px": [
-        -20.2,
-        8.1
+        -24.2,
+        14.1
       ],
-      "found_scale": 1.0,
-      "found_rot_deg": -10.0,
+      "found_scale": 1.01,
+      "found_rot_deg": 9.5,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -185,11 +185,11 @@
       "contrast": 6.6,
       "sibling_dist": 0.245,
       "found_offset_px": [
-        18.1,
+        12.1,
         10.1
       ],
       "found_scale": 1.0,
-      "found_rot_deg": 10.0,
+      "found_rot_deg": 12.0,
       "reason": "outline found; looks like the other instances"
     },
     {
@@ -208,11 +208,11 @@
       "contrast": 20.9,
       "sibling_dist": null,
       "found_offset_px": [
-        -6.0,
-        8.1
+        -4.0,
+        12.1
       ],
-      "found_scale": 1.0,
-      "found_rot_deg": 0.0,
+      "found_scale": 0.98,
+      "found_rot_deg": 9.5,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -231,11 +231,11 @@
       "contrast": 6.2,
       "sibling_dist": 0.196,
       "found_offset_px": [
-        -2.0,
-        -22.2
+        6.0,
+        10.1
       ],
-      "found_scale": 0.92,
-      "found_rot_deg": 10.0,
+      "found_scale": 1.02,
+      "found_rot_deg": 74.0,
       "reason": "outline found; looks like the other instances"
     },
     {
@@ -369,11 +369,11 @@
       "contrast": 9.1,
       "sibling_dist": null,
       "found_offset_px": [
-        0.0,
-        14.1
+        2.0,
+        12.1
       ],
-      "found_scale": 1.47,
-      "found_rot_deg": 0.0,
+      "found_scale": 1.41,
+      "found_rot_deg": 2.0,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -507,11 +507,11 @@
       "contrast": 24.3,
       "sibling_dist": null,
       "found_offset_px": [
-        10.1,
-        18.1
+        12.1,
+        10.1
       ],
-      "found_scale": 0.92,
-      "found_rot_deg": 20.0,
+      "found_scale": 1.0,
+      "found_rot_deg": 12.0,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -530,11 +530,11 @@
       "contrast": 21.5,
       "sibling_dist": null,
       "found_offset_px": [
-        -16.1,
-        16.1
+        -4.0,
+        12.1
       ],
-      "found_scale": 0.92,
-      "found_rot_deg": -10.0,
+      "found_scale": 0.98,
+      "found_rot_deg": 9.5,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -553,11 +553,11 @@
       "contrast": 32.3,
       "sibling_dist": null,
       "found_offset_px": [
-        32.3,
-        16.1
+        6.0,
+        10.1
       ],
-      "found_scale": 1.08,
-      "found_rot_deg": 20.0,
+      "found_scale": 1.02,
+      "found_rot_deg": 74.0,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -576,11 +576,11 @@
       "contrast": 20.1,
       "sibling_dist": null,
       "found_offset_px": [
-        -26.2,
-        18.1
+        -24.2,
+        14.1
       ],
-      "found_scale": 1.0,
-      "found_rot_deg": -20.0,
+      "found_scale": 1.01,
+      "found_rot_deg": 9.5,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -599,11 +599,11 @@
       "contrast": 21.5,
       "sibling_dist": null,
       "found_offset_px": [
-        0.0,
+        -10.1,
         16.1
       ],
-      "found_scale": 0.92,
-      "found_rot_deg": 10.0,
+      "found_scale": 0.98,
+      "found_rot_deg": -4.5,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -738,10 +738,10 @@
       "sibling_dist": null,
       "found_offset_px": [
         -6.0,
-        8.1
+        14.1
       ],
-      "found_scale": 1.0,
-      "found_rot_deg": 10.0,
+      "found_scale": 0.98,
+      "found_rot_deg": 4.5,
       "reason": "outline found and part stands out from its surroundings"
     }
   ],

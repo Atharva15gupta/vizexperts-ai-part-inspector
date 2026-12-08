@@ -347,10 +347,10 @@
       "sibling_dist": null,
       "found_offset_px": [
         13.1,
-        13.1
+        16.0
       ],
       "found_scale": 1.0,
-      "found_rot_deg": 0.0,
+      "found_rot_deg": -1.0,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -438,11 +438,11 @@
       "contrast": 25.3,
       "sibling_dist": null,
       "found_offset_px": [
-        -5.8,
-        11.6
+        -4.4,
+        16.0
       ],
-      "found_scale": 0.92,
-      "found_rot_deg": 0.0,
+      "found_scale": 0.94,
+      "found_rot_deg": -4.0,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -645,11 +645,11 @@
       "contrast": 31.2,
       "sibling_dist": null,
       "found_offset_px": [
-        0.0,
+        -1.5,
         2.9
       ],
-      "found_scale": 1.08,
-      "found_rot_deg": -10.0,
+      "found_scale": 1.09,
+      "found_rot_deg": -16.0,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -668,11 +668,11 @@
       "contrast": 29.9,
       "sibling_dist": null,
       "found_offset_px": [
-        -7.3,
-        1.5
+        -1.5,
+        14.5
       ],
-      "found_scale": 1.08,
-      "found_rot_deg": 20.0,
+      "found_scale": 0.95,
+      "found_rot_deg": -7.5,
       "reason": "outline found and part stands out from its surroundings"
     },
     {

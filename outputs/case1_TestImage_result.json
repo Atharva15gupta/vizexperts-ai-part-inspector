@@ -2,9 +2,9 @@
   "case": "case1_TestImage",
   "counts": {
     "present": 11,
-    "absent": 2,
+    "absent": 3,
     "uncertain": 0,
-    "not_verifiable": 19,
+    "not_verifiable": 18,
     "extra": 0
   },
   "parts": [
@@ -609,7 +609,7 @@
     {
       "name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
       "stencil": 27,
-      "status": "not_verifiable",
+      "status": "absent",
       "visible_px": 3104,
       "bbox": [
         1244,
@@ -617,17 +617,17 @@
         35,
         131
       ],
-      "outline_support": 0.0,
-      "chance_support": 0.0,
-      "contrast": 0.0,
+      "outline_support": 0.778,
+      "chance_support": 0.556,
+      "contrast": 48.8,
       "sibling_dist": null,
       "found_offset_px": [
-        0.0,
-        0.0
+        -4.0,
+        8.1
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
-      "reason": "too little of it visible in this view"
+      "reason": "the background shows through where the part should stick out"
     },
     {
       "name": "hex nut style 1 gradeab_iso-7_BRep_1.004",

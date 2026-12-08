@@ -66,7 +66,9 @@ SMALL_PART = 0.15            # part extent < 15% of the image side -> "small par
 
 MIN_VISIBLE_PX = 250         # (work res) less visible area -> not verifiable
 MIN_OUTLINE_PX = 40
-MIN_THICKNESS = 20           # (work res) thinner visible slivers -> not verifiable
+MIN_THICKNESS = 10           # px at work res; thinner visible slivers are not verifiable
+SLIVER_THICKNESS = 20        # px at work res; thinner parts are judged on their background-facing edge only
+SEE_THROUGH_DIST = 0.30      # sliver this close to the background next to it = background visible
 
 ABS_THRESH = 0.60            # min outline support
 MARGIN = 0.20                # min outline support above local chance level
@@ -278,6 +280,21 @@ def descriptor(real_lab, grad, mask):
     return [(h / max(1, h.sum())).astype(np.float32) for h in hs]
 
 
+def background_shows_through(real_lab, grad, mask, st_w, sid) -> bool:
+    """Occlusion test for slivers: a part that is really there hides the background.
+    If the sliver's pixels look like the background right next to it, and clearly not
+    like the part it is attached to, the background is showing through -> part missing."""
+    ring = (cv2.dilate(mask, np.ones((15, 15), np.uint8)) > 0) & (mask == 0)
+    bg = (ring & (st_w == 0)).astype(np.uint8)
+    other = (ring & (st_w != 0) & (st_w != sid)).astype(np.uint8)
+    d_part = descriptor(real_lab, grad, mask)
+    if d_part is None or bg.sum() < 30 or other.sum() < 30:
+        return False
+    d_bg = descriptor_dist(d_part, descriptor(real_lab, grad, bg))
+    d_other = descriptor_dist(d_part, descriptor(real_lab, grad, other))
+    return d_bg <= SEE_THROUGH_DIST and d_other - d_bg >= 0.15
+
+
 def descriptor_dist(d1, d2) -> float:
     return float(np.mean([cv2.compareHist(a, b, cv2.HISTCMP_BHATTACHARYYA) for a, b in zip(d1, d2)]))
 
@@ -330,6 +347,20 @@ def analyse(real_path, cad_path, mask_path, json_path):
         shift = int(max(SHIFT, 0.15 * size)) if small else int(max(SHIFT, 0.02 * size))
         tol = TOL + 0.01 * size
 
+        sliver = thick < SLIVER_THICKNESS
+        if sliver:
+            # A thin sliver (e.g. a bolt head seen edge-on, sticking out of the box side):
+            # most of its outline coincides with the edge of the part behind it, which
+            # exists whether or not the bolt does. Only its edge against the BACKGROUND is
+            # evidence (the "bump" it adds to the silhouette), matched with a search window
+            # smaller than the sliver so it cannot slide onto the neighbouring edge.
+            bg = cv2.dilate((st_w == 0).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+            keep = bg[ys.astype(int), xs.astype(int)]
+            if keep.sum() >= MIN_OUTLINE_PX // 2:
+                xs, ys, ang = xs[keep], ys[keep], ang[keep]
+            shift = max(2, int(thick // 4))
+            scales, rots, tol = (1.0,), (0.0,), TOL
+
         sup, dx, dy, sc, rot = pose_search(dts, xs, ys, ang, shift, scales, rots, tol)
         ch = chance_support(dts, xs, ys, ang, size, shift, scales, rots, tol)
         mw = warp_mask(mp, dx, dy, sc, rot, (xs.mean(), ys.mean()))
@@ -339,7 +370,11 @@ def analyse(real_path, cad_path, mask_path, json_path):
         r._mask_found = cv2.resize(mw, (W0, H0), interpolation=cv2.INTER_NEAREST)
         r._desc = descriptor(real_lab, grad, mw)
 
-        if sup < ABS_THRESH or sup - ch < MARGIN:
+        see_through = sliver and background_shows_through(real_lab, grad, mp, st_w, p["stencil"])
+        if see_through:
+            r.status = "absent"
+            r.reason = "the background shows through where the part should stick out"
+        elif sup < ABS_THRESH or sup - ch < MARGIN:
             r.status = "absent"
             r.reason = "its outline is not found in the photo"
         elif not small:

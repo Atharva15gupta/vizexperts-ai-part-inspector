@@ -3,7 +3,9 @@ summary page, the 5 result reports (Problem 1) and an architecture page (Problem
 
     python make_submission.py   ->  submission/VizExperts_Assignment.pdf
 """
+import json
 import os
+import re
 
 from PIL import Image, ImageDraw
 
@@ -15,7 +17,7 @@ BG, INK, MUTED = (255, 255, 255), (25, 25, 25), (95, 95, 95)
 GREEN, RED, BLUE = (46, 160, 67), (215, 58, 50), (60, 90, 200)
 
 CASES = [
-    ("case1_BG_00", "Case 1 - original photo: every visible part present + 1 extra nut not in CAD"),
+    ("case1_BG_00", "Case 1 - original photo: left-side bolt (#27) missing + 1 extra nut not in CAD"),
     ("case1_TestImage", "Case 1 - TestImage: top-right bolt + washer removed -> detected ABSENT"),
     ("case1_TestImage2", "Case 1 - TestImage2: top-right bolt moved/enlarged -> still PRESENT"),
     ("case1_TestImage3", "Case 1 - TestImage3: top-left bolt head replaced by texture -> ABSENT"),
@@ -49,6 +51,29 @@ def text_block(d, x, y, text, size=24, color=INK, bold=False, width=1450, gap=8)
     return y
 
 
+LABELS = {"case1_BG_00": "Case 1 original", "case1_TestImage": "Case 1 TestImage",
+          "case1_TestImage2": "Case 1 TestImage2", "case1_TestImage3": "Case 1 TestImage3",
+          "case2_BG_00": "Case 2"}
+
+
+def short(name):
+    m = re.search(r"BRep_1\.(\d+)$", name)
+    return f"hex nut ..{m.group(1)}" if m else name
+
+
+def result_rows():
+    """Summary table rows straight from outputs/<case>_result.json (never typed by hand)."""
+    rows = []
+    for case, _ in CASES:
+        with open(os.path.join("outputs", f"{case}_result.json"), encoding="utf-8") as f:
+            res = json.load(f)
+        parts = res["parts"]
+        absent = [short(p["name"]) for p in parts if p["status"] == "absent"]
+        rows.append((LABELS[case], str(sum(p["status"] == "present" for p in parts)), str(len(absent)),
+                     str(len(res.get("unexpected_objects", []))), ", ".join(absent) or "-"))
+    return rows
+
+
 def summary_page():
     im, d = page()
     y = 60
@@ -79,15 +104,12 @@ def summary_page():
         "(e.g. the other washers).\n"
         "5. Unexpected objects - photo edges on the box that no CAD part explains are clustered; compact, "
         "fastener-sized clusters are reported as EXTRA (not in CAD). In case 1 this finds the nut-and-bolt on the "
-        "inner left wall that the CAD model does not have."), 23)
+        "inner left wall that the CAD model does not have.\n"
+        "6. Thin slivers (a bolt head seen edge-on at the box side) - judged by occlusion: if the background shows "
+        "through where the part should stick out, it is absent. Finds the missing left-side bolt (#27) in case 1."), 23)
     y += 30
-    y = text_block(d, 70, y, "Results on the provided data (all correct)", 30, bold=True)
-    rows = [("Image", "Present", "Absent", "Extra", "Absent parts found"),
-            ("Case 1 original", "13", "0", "1", "-"),
-            ("Case 1 TestImage", "11", "2", "1", "large_washer_1, hex nut ..1.021 (top-right bolt)"),
-            ("Case 1 TestImage2", "13", "0", "1", "- (moved bolt is present)"),
-            ("Case 1 TestImage3", "12", "1", "1", "hex nut ..1.017 (top-left bolt head)"),
-            ("Case 2", "6", "2", "0", "Bolts_M8_1, Bolts_M8_2 (top plate bolts)")]
+    y = text_block(d, 70, y, "Results on the provided data", 30, bold=True)
+    rows = [("Image", "Present", "Absent", "Extra", "Absent parts found")] + result_rows()
     xs = [70, 360, 480, 600, 700]
     y += 10
     for i, r in enumerate(rows):
@@ -187,6 +209,22 @@ if __name__ == "__main__":
         print(f"quality {q}, scale {sc}: {size / 1024:.0f} KB")
         if size < 980 * 1024:
             break
+    # single image version (the form takes ONE file <= 1 MB)
+    tiles = full[1:]                      # 5 case reports + architecture
+    tw = 1150
+    th = int(PAGE_H * tw / PAGE_W)
+    head = full[0].crop((0, 0, PAGE_W, 265)).resize((2 * tw, int(265 * 2 * tw / PAGE_W)), Image.LANCZOS)
+    combo = Image.new("RGB", (2 * tw, head.height + 3 * th), BG)
+    combo.paste(head, (0, 0))
+    for k, t in enumerate(tiles):
+        combo.paste(t.resize((tw, th), Image.LANCZOS), ((k % 2) * tw, head.height + (k // 2) * th))
+    img_out = os.path.join("submission", "VizExperts_Outputs.jpg")
+    for q in (85, 80, 75, 70, 65, 60, 55, 50):
+        combo.save(img_out, "JPEG", quality=q, optimize=True, subsampling=0 if q >= 80 else 2)
+        if os.path.getsize(img_out) < 990 * 1024:
+            break
+    print(f"written {img_out}: {combo.size[0]}x{combo.size[1]}, quality {q}, "
+          f"{os.path.getsize(img_out) / 1024:.0f} KB")
     for i, p in enumerate(full):
         p.save(os.path.join("submission", f"page{i + 1}.jpg"), quality=60)
     print("written", OUT)

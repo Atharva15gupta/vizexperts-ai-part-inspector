@@ -29,6 +29,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -52,6 +53,7 @@
       ],
       "found_scale": 0.97,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "outline found"
     },
     {
@@ -75,6 +77,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -98,6 +101,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -121,6 +125,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -144,6 +149,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -167,6 +173,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -190,6 +197,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -213,6 +221,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -236,6 +245,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -259,6 +269,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -282,6 +293,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -305,6 +317,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -328,6 +341,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -351,6 +365,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": -1.0,
+      "turned_deg": null,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -374,6 +389,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -397,6 +413,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -420,6 +437,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -443,6 +461,7 @@
       ],
       "found_scale": 0.94,
       "found_rot_deg": -4.0,
+      "turned_deg": null,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -466,6 +485,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -489,6 +509,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -512,6 +533,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -535,6 +557,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -558,6 +581,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -581,6 +605,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -604,6 +629,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -627,6 +653,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "hidden in this view"
     },
     {
@@ -650,6 +677,7 @@
       ],
       "found_scale": 1.09,
       "found_rot_deg": -16.0,
+      "turned_deg": null,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -673,6 +701,7 @@
       ],
       "found_scale": 0.95,
       "found_rot_deg": -7.5,
+      "turned_deg": null,
       "reason": "outline found and part stands out from its surroundings"
     },
     {
@@ -696,6 +725,7 @@
       ],
       "found_scale": 0.92,
       "found_rot_deg": -10.0,
+      "turned_deg": null,
       "reason": "its outline is not found in the photo"
     },
     {
@@ -719,6 +749,7 @@
       ],
       "found_scale": 1.17,
       "found_rot_deg": -20.0,
+      "turned_deg": null,
       "reason": "its outline is not found in the photo"
     },
     {
@@ -742,6 +773,7 @@
       ],
       "found_scale": 1.0,
       "found_rot_deg": 0.0,
+      "turned_deg": null,
       "reason": "outline found"
     }
   ],

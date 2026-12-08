@@ -98,6 +98,7 @@ class PartResult:
     found_offset_px: tuple = (0.0, 0.0)  # where the outline matched best (full res)
     found_scale: float = 1.0
     found_rot_deg: float = 0.0
+    turned_deg: float | None = None   # set when the part is clearly turned vs the CAD
     reason: str = ""
     # internal (not serialised)
     _mask_full: np.ndarray | None = field(default=None, repr=False)
@@ -430,10 +431,12 @@ def analyse(real_path, cad_path, mask_path, json_path):
         # its centre), so if the whole stack was turned further (or the photo edited) the
         # full circle is searched too, and used only if it fits clearly better.
         sup, dx, dy, sc, rot = near
+        turned = False
         if len(group) > 1:
             far = pose_search(dts, xs, ys, ang, shift, scales, tuple(np.arange(-180.0, 180.0, 10.0)), tol)
             if far[0] - near[0] >= 0.015:
                 sup, dx, dy, sc, rot = far
+                turned = True
         rots = tuple(np.arange(rot - 4, rot + 4.1, 1.0))
         scales = tuple(np.arange(sc - 0.04, sc + 0.041, 0.01))
         sup2, dx2, dy2, sc, rot = pose_search(dts, xs + dx, ys + dy, ang, 4, scales, rots, tol, step=1)
@@ -447,6 +450,10 @@ def analyse(real_path, cad_path, mask_path, json_path):
             mw = warp_mask(g._fit[0], dx, dy, sc, rot, c)
             g.found_offset_px, g.found_scale, g.found_rot_deg = (dx / s, dy / s), round(float(sc), 3), round(float(rot), 1)
             g._mask_found = cv2.resize(mw, (W0, H0), interpolation=cv2.INTER_NEAREST)
+            if turned and abs(rot) > 30:
+                g.turned_deg = round(float(rot))
+        if turned and abs(rot) > 30:   # one tag per stack, under its biggest member
+            max(group, key=lambda g: int(g._mask_found.sum()))._tag = True
 
     cad_w = cv2.resize(cad, (W, H), interpolation=cv2.INTER_AREA)
     extras = find_unexpected_objects(real_w, cad_w, st_w, results, real_lab, grad, s) if FIND_EXTRAS else []
@@ -588,6 +595,27 @@ def _put_labels(pil_img, results, which, scale, numbering):
         d.text((tx, ty), txt, fill=(255, 255, 255), font=f)
 
 
+def _draw_turned(pil_img, results, scale):
+    """Tag fastener stacks that sit clearly turned compared with the CAD (one tag per
+    stack, below it): 'rotated N deg clockwise' (or anticlockwise)."""
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(pil_img)
+    f = _font(17, bold=True)
+    col = (255, 150, 0)
+    for r in results:
+        if not getattr(r, "_tag", False):
+            continue
+        ys, xs = np.nonzero(r._mask_found)
+        x0, x1, y1 = xs.min() * scale, xs.max() * scale, ys.max() * scale
+        way = "clockwise" if r.turned_deg > 0 else "anticlockwise"
+        txt = f"rotated {abs(r.turned_deg):.0f}° {way}"
+        tb = d.textbbox((0, 0), txt, font=f)
+        tx = min(max(2, (x0 + x1) / 2 - (tb[2] - tb[0]) / 2), pil_img.size[0] - (tb[2] - tb[0]) - 6)
+        ty = y1 + 6
+        d.rectangle((tx - 4, ty - 3, tx + tb[2] - tb[0] + 4, ty + tb[3] - tb[1] + 6), fill=col)
+        d.text((tx, ty), txt, fill=(0, 0, 0), font=f)
+
+
 def _draw_extras(pil_img, extras, scale, text):
     from PIL import ImageDraw
     d = ImageDraw.Draw(pil_img)
@@ -632,6 +660,7 @@ def render_report(results, ctx, out_dir, name, panel_w=1000):
     _put_labels(p_cad, results, {"present", "absent", "uncertain"}, sc, numbering)
     _put_labels(p_real, results, {"present"}, sc, numbering)
     _put_labels(p_abs, results, {"absent", "uncertain"}, sc, numbering)
+    _draw_turned(p_real, results, sc)
     extras = ctx.get("extras", [])
     _draw_extras(p_cad, extras, sc, "not in CAD")
     _draw_extras(p_abs, extras, sc, "EXTRA - not in CAD")

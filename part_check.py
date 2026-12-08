@@ -402,11 +402,12 @@ def analyse(real_path, cad_path, mask_path, json_path):
             r.status, r.reason = "absent", "edges there, but it does not look like the other instances"
 
     cad_w = cv2.resize(cad, (W, H), interpolation=cv2.INTER_AREA)
-    extras = find_unexpected_objects(real_w, cad_w, st_w, results, real_lab, grad, s)
+    extras = find_unexpected_objects(real_w, cad_w, st_w, results, real_lab, grad, s) if FIND_EXTRAS else []
     return results, dict(real=real, cad=cad, extras=extras)
 
 
 # ------------------------------------------------- unexpected (extra) objects
+FIND_EXTRAS = False        # optional: flag objects in the photo that are not in the CAD (--extras)
 EXTRA_MIN_EDGES = 100        # edge pixels (work res) a candidate must contain
 EXTRA_MAX_ASPECT = 3.0       # long thin candidates are scratches / dents / edges
 EXTRA_SIMILAR_DIST = 0.35    # "resembles <part>" only if this close to a confirmed part
@@ -601,7 +602,8 @@ def render_report(results, ctx, out_dir, name, panel_w=1000):
     d.text((gap, 14), f"CAD vs Real part check  -  {name}", fill=(30, 30, 30), font=_font(30, True))
     summary = (f"{counts['present']} present   {counts['absent']} absent   "
                f"{counts['uncertain']} uncertain   {counts['not_verifiable']} not visible in this view"
-               f"   (of {len(results)} parts in the JSON)   +  {len(extras)} unexpected object(s) not in CAD")
+               f"   (of {len(results)} parts in the JSON)"
+               + (f"   +  {len(extras)} unexpected object(s) not in CAD" if FIND_EXTRAS else ""))
     d.text((gap, 54), summary, fill=(80, 80, 80), font=_font(18))
 
     def cell(i, j):
@@ -609,7 +611,8 @@ def render_report(results, ctx, out_dir, name, panel_w=1000):
 
     panels = [(p_cad, "1a  CAD render - present in real (green) / missing in real (red)"),
               (p_real, "1b  Real photo - parts present (green, at the matched position)"),
-              (p_abs, "2   Real photo - ABSENT (red) / uncertain (amber) / EXTRA, not in CAD (purple)"),
+              (p_abs, "2   Real photo - ABSENT (red) / uncertain (amber)"
+                      + (" / EXTRA, not in CAD (purple)" if FIND_EXTRAS else "")),
               (None, "Per-part result")]
     for k, (img, title) in enumerate(panels):
         x, y = cell(k // 2, k % 2)
@@ -675,7 +678,9 @@ if __name__ == "__main__":
     ap.add_argument("--json", required=True, help="part name -> stencil value map")
     ap.add_argument("--out", default="outputs", help="output folder")
     ap.add_argument("--name", default=None, help="case name used in output file names")
+    ap.add_argument("--extras", action="store_true", help="also flag objects in the photo that are not in the CAD")
     a = ap.parse_args()
+    FIND_EXTRAS = a.extras
     name = a.name or os.path.splitext(os.path.basename(a.real))[0]
     res, ctx = analyse(a.real, a.cad, a.mask, a.json)
     print_table(res)

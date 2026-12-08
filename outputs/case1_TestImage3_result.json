@@ -745,17 +745,5 @@
       "reason": "outline found and part stands out from its surroundings"
     }
   ],
-  "unexpected_objects": [
-    {
-      "bbox": [
-        1423,
-        501,
-        135,
-        118
-      ],
-      "edge_px": 291,
-      "resembles": "hex nut style 1 gradeab_iso-7_BRep_1.019",
-      "resemblance_dist": 0.179
-    }
-  ]
+  "unexpected_objects": []
 }

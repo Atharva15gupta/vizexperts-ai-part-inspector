@@ -19,8 +19,8 @@ CASES = [
 ]
 
 if __name__ == "__main__":
-    lines = ["| case | present | absent | uncertain | not visible | extra (not in CAD) | absent parts |",
-             "|---|---|---|---|---|---|---|"]
+    lines = ["| case | present | absent | uncertain | not visible | absent parts |",
+             "|---|---|---|---|---|---|"]
     for name, real, d, cad, mask, js in CASES:
         t = time.time()
         res, ctx = pc.analyse(real, os.path.join(d, cad), os.path.join(d, mask), os.path.join(d, js))
@@ -32,7 +32,7 @@ if __name__ == "__main__":
         for e in ctx["extras"]:
             print("  unexpected object (not in CAD):", e)
         lines.append(f"| {name} | {c['present']} | {c['absent']} | {c['uncertain']} | {c['not_verifiable']} "
-                     f"| {len(ctx['extras'])} | {absent} |")
+                     f"| {absent} |")
     with open(os.path.join("outputs", "summary.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print("\n" + "\n".join(lines))

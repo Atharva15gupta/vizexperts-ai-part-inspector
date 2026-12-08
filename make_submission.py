@@ -17,7 +17,7 @@ BG, INK, MUTED = (255, 255, 255), (25, 25, 25), (95, 95, 95)
 GREEN, RED, BLUE = (46, 160, 67), (215, 58, 50), (60, 90, 200)
 
 CASES = [
-    ("case1_BG_00", "Case 1 - original photo: left-side bolt (#27) missing + 1 extra nut not in CAD"),
+    ("case1_BG_00", "Case 1 - original photo: left-side bolt (#27) missing -> detected ABSENT"),
     ("case1_TestImage", "Case 1 - TestImage: top-right bolt + washer removed -> detected ABSENT"),
     ("case1_TestImage2", "Case 1 - TestImage2: top-right bolt moved/enlarged -> still PRESENT"),
     ("case1_TestImage3", "Case 1 - TestImage3: top-left bolt head replaced by texture -> ABSENT"),
@@ -70,7 +70,7 @@ def result_rows():
         parts = res["parts"]
         absent = [short(p["name"]) for p in parts if p["status"] == "absent"]
         rows.append((LABELS[case], str(sum(p["status"] == "present" for p in parts)), str(len(absent)),
-                     str(len(res.get("unexpected_objects", []))), ", ".join(absent) or "-"))
+                     ", ".join(absent) or "-"))
     return rows
 
 
@@ -102,28 +102,24 @@ def summary_page():
         "an empty hole or other texture).\n"
         "4. Sibling consistency - low-contrast parts are compared with confirmed instances of the same part family "
         "(e.g. the other washers).\n"
-        "5. Unexpected objects - photo edges on the box that no CAD part explains are clustered; compact, "
-        "fastener-sized clusters are reported as EXTRA (not in CAD). In case 1 this finds the nut-and-bolt on the "
-        "inner left wall that the CAD model does not have.\n"
-        "6. Thin slivers (a bolt head seen edge-on at the box side) - judged by occlusion: if the background shows "
+        "5. Thin slivers (a bolt head seen edge-on at the box side) - judged by occlusion: if the background shows "
         "through where the part should stick out, it is absent. Finds the missing left-side bolt (#27) in case 1."), 23)
     y += 30
     y = text_block(d, 70, y, "Results on the provided data", 30, bold=True)
-    rows = [("Image", "Present", "Absent", "Extra", "Absent parts found")] + result_rows()
-    xs = [70, 360, 480, 600, 700]
+    rows = [("Image", "Present", "Absent", "Absent parts found")] + result_rows()
+    xs = [70, 360, 480, 620]
     y += 10
     for i, r in enumerate(rows):
         f = _font(23, i == 0)
         for j, c in enumerate(r):
-            col = RED if (j == 2 and c not in ("0", "Absent")) else (
-                (170, 40, 160) if (j == 3 and c not in ("0", "Extra")) else INK)
+            col = RED if (j == 2 and c not in ("0", "Absent")) else INK
             d.text((xs[j], y), c, fill=col, font=f)
         y += 38
         if i == 0:
             d.line((70, y - 4, 1530, y - 4), fill=(200, 200, 200), width=2)
     y += 30
     y = text_block(d, 70, y, "Legend on the following pages: green = present, red = absent, amber = uncertain, "
-                   "grey = not visible in this view, purple dashed box = extra object not in CAD. Pages 2-6: Problem 1 outputs. Page 7: Problem 2 architecture.",
+                   "grey = not visible in this view. Pages 2-6: Problem 1 outputs. Page 7: Problem 2 architecture.",
                    22, MUTED)
     return im
 
@@ -193,7 +189,7 @@ def architecture_page():
         "fitting with a known uncertainty.\n"
         "- Accuracy budget: in this data about 0.1 mm/px, so roughly +-0.2-0.3 mm from one view; tighter tolerances need "
         "a closer camera or telecentric lens. Multiple views cover parts hidden from a single camera "
-        "(19 of 32 parts are hidden in case 1)."), 20, INK, width=1500)
+        "(18 of 32 parts are hidden in case 1)."), 20, INK, width=1500)
     return im
 
 

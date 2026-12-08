@@ -39,17 +39,17 @@ For each part listed in the JSON:
 2. **Outline evidence.** Oriented chamfer matching: what fraction of the part's own silhouette has a photo edge nearby *with the same orientation*. The search covers a small shift / scale / rotation window, because real parts differ from CAD: the registration is off by a few pixels, the real washers are about 1.35× the modelled size, and hex heads sit at an arbitrary rotation. The same outline is also scored at 8 displaced positions around the part. That gives the support you'd get from background clutter alone, and a present part must beat it clearly.
 3. **Appearance evidence (small parts).** A missing fastener leaves behind paint, an empty hole, or whatever was pasted in its place, and those can still contain edges. So a fastener must also stand out from the surface around it (Lab colour distance).
 4. **Sibling consistency.** If the outline is there but the contrast is low (a washer in shadow), the part is compared with confirmed instances of the same family, e.g. `large_washer_1..5` or `Bolts_M8_1..6`, using rotation-invariant colour/gradient histograms. It is present only if it looks like them. With no confirmed sibling to compare against, the result is *uncertain*.
-5. **Unexpected objects (not in CAD).** On the body parts (box / covers), away from every CAD part, the checker looks for photo edges that no edge of the CAD render or mask explains. A compact cluster of them, at least about half the size of the assembly's fasteners, is reported as an *extra object not in the CAD*, together with the confirmed part it looks most like. In case 1 this finds the nut-and-bolt on the box's inner left wall: it is in the real photo but not in the CAD model. Long thin clusters (scratches, dents on edges) and small specks are ignored.
+5. **Unexpected objects (not in CAD, optional, off by default; turn on with `--extras`).** On the body parts (box / covers), away from every CAD part, the checker looks for photo edges that no edge of the CAD render or mask explains. A compact cluster of them, at least about half the size of the assembly's fasteners, is reported as an *extra object not in the CAD*, together with the confirmed part it looks most like. In case 1 this finds the nut-and-bolt on the box's inner left wall: it is in the real photo but not in the CAD model. Long thin clusters (scratches, dents on edges) and small specks are ignored.
 6. **Thin slivers / occlusion.** Some parts show only as a thin strip at the edge of the assembly, like side bolt #27 (`hex nut …1.003`), which sticks out past the box's left wall. For these, only the outline facing the background is matched, in a tight search window. The pixels where the part should be are also compared with the background next to it and with the neighbouring part. If they look like the background (the bedsheet shows through), the part is absent.
 
 ## Results on the provided data
-| case | present | absent | not visible | extra (not in CAD) | absent parts | expected |
-|---|---|---|---|---|---|---|
-| case1 BG_00 (original photo) | 13 | 1 | 18 | 1 (nut on inner left wall) | hex nut …1.003 (left-side bolt #27) | the CAD has a bolt sticking out of the left wall; the photo does not ✔ |
-| case1 TestImage | 11 | 3 | 18 | 1 | large_washer_1, hex nut …1.021 (top-right bolt + washer), …1.003 | ✔ |
-| case1 TestImage2 | 13 | 1 | 18 | 1 | …1.003 | moved bolt is still present ✔ (position = Problem 2) |
-| case1 TestImage3 | 12 | 2 | 18 | 1 | hex nut …1.017 (top-left head; its washer kept), …1.003 | ✔ |
-| case2 BG_00 | 6 | 2 | 24 | 0 | Bolts_M8_2, Bolts_M8_1 (top two plate bolts) | ✔ |
+| case | present | absent | not visible | absent parts | expected |
+|---|---|---|---|---|---|
+| case1 BG_00 (original photo) | 13 | 1 | 18 | hex nut …1.003 (left-side bolt #27) | the CAD has a bolt sticking out of the left wall; the photo does not ✔ |
+| case1 TestImage | 11 | 3 | 18 | large_washer_1, hex nut …1.021 (top-right bolt + washer), …1.003 | ✔ |
+| case1 TestImage2 | 13 | 1 | 18 | …1.003 | moved bolt is still present ✔ (position = Problem 2) |
+| case1 TestImage3 | 12 | 2 | 18 | hex nut …1.017 (top-left head; its washer kept), …1.003 | ✔ |
+| case2 BG_00 | 6 | 2 | 24 | Bolts_M8_2, Bolts_M8_1 (top two plate bolts) | ✔ |
 
 ## Limitations
 - **Thresholds tuned on these images.** They were set on these 5 images, which is a very small set. Two calls sit close to a threshold, and the sibling check is what settles them:
